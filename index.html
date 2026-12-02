@@ -1,11 +1,888 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>Swasth - Home Foods</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWASTH — Home Foods</title>
   <link rel="icon" type="image/png" href="SWASTH.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep: '#502316',     /* Primary Warm Terracotta / Cacao */
+                            main: '#5C2D1E',     /* Main Logo Color */
+                            medium: '#733B29',   /* Hover Accent */
+                            light: '#8D4C37',    /* Secondary Accent */
+                            cream: '#F9F5EF',    /* Off-white background */
+                            creamDark: '#EFE7DC',/* Card hover background */
+                            gold: '#D4AF37',     /* Luxury highlight */
+                            text: '#2C1810',     /* Dark text */
+                            textMuted: '#6B544B'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #5C2D1E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8D4C37;
+            border-radius: 4px;
+        }
+        
+        .flourish-divider {
+            background-image: radial-gradient(circle at center, #8D4C37 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+        
+        .glass-header {
+            background: rgba(92, 45, 30, 0.95);
+            backdrop-filter: blur(12px);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.06);
+        }
+    </style>
 </head>
-<body>
-  
+<body class="bg-brand-cream text-brand-text font-sans antialiased selection:bg-brand-medium selection:text-brand-cream">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brand-deep text-brand-cream text-xs sm:text-sm py-2 px-4 text-center border-b border-brand-medium/40 font-light tracking-wide flex justify-center items-center gap-2">
+        <span>✨ Free express shipping on all artisanal orders above ₹999</span>
+        <span class="hidden sm:inline">• 100% Homemade with Love & Pure Desi Ghee</span>
+    </div>
+
+    <!-- MAIN HEADER NAVIGATION -->
+    <header class="sticky top-0 z-40 glass-header text-brand-cream shadow-xl border-b border-brand-medium/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-brand-cream text-2xl focus:outline-none" aria-label="Open navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links (Left) -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium tracking-wider uppercase">
+                <a href="#menu" class="hover:text-brand-gold transition-colors py-1 relative group">
+                    Menu
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#why-us" class="hover:text-brand-gold transition-colors py-1 relative group">
+                    Why SWASTH
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#story" class="hover:text-brand-gold transition-colors py-1 relative group">
+                    Our Story
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#reviews" class="hover:text-brand-gold transition-colors py-1 relative group">
+                    Reviews
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- LOGO (CENTER BRANDING MATCHING PROVIDED IMAGE) -->
+            <a href="#" class="flex flex-col items-center group py-2">
+                <span class="font-serif text-3xl sm:text-4xl tracking-[0.25em] font-normal text-brand-cream group-hover:text-brand-gold transition-colors">
+                    SWASTH
+                </span>
+                <!-- Custom Flourish Vector Matching Logo -->
+                <svg class="w-32 sm:w-40 h-5 text-brand-cream group-hover:text-brand-gold transition-colors mt-0.5" viewBox="0 0 200 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 12 C 40 12, 50 19, 70 19 C 85 19, 92 10, 100 16 C 108 10, 115 19, 130 19 C 150 19, 160 12, 190 12" />
+                    <path d="M35 15 C 55 15, 65 6, 80 8 C 92 10, 95 18, 100 21 C 105 18, 108 10, 120 8 C 135 6, 145 15, 165 15" />
+                    <circle cx="100" cy="17" r="1.5" fill="currentColor" />
+                    <circle cx="82" cy="14" r="1" fill="currentColor" />
+                    <circle cx="118" cy="14" r="1" fill="currentColor" />
+                </svg>
+            </a>
+
+            <!-- Right Action Icons -->
+            <div class="flex items-center space-x-6">
+                <!-- Search Button -->
+                <button onclick="toggleSearch()" class="hover:text-brand-gold transition-colors text-lg" aria-label="Search delicacies">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <!-- Account Icon -->
+                <a href="#story" class="hidden sm:block hover:text-brand-gold transition-colors text-lg" aria-label="Account profile">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+
+                <!-- Cart Button with Counter -->
+                <button id="open-cart-btn" class="relative hover:text-brand-gold transition-colors text-xl flex items-center gap-2 bg-brand-deep/80 px-3 py-1.5 rounded-full border border-brand-medium/50" aria-label="Open Shopping Bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count-badge" class="bg-brand-gold text-brand-deep text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-deep border-b border-brand-medium/40 px-6 py-6 space-y-4">
+            <a href="#menu" class="block text-brand-cream hover:text-brand-gold font-medium uppercase tracking-wider text-sm">Menu</a>
+            <a href="#why-us" class="block text-brand-cream hover:text-brand-gold font-medium uppercase tracking-wider text-sm">Why SWASTH</a>
+            <a href="#story" class="block text-brand-cream hover:text-brand-gold font-medium uppercase tracking-wider text-sm">Our Story</a>
+            <a href="#reviews" class="block text-brand-cream hover:text-brand-gold font-medium uppercase tracking-wider text-sm">Customer Reviews</a>
+            <a href="#contact" class="block text-brand-cream hover:text-brand-gold font-medium uppercase tracking-wider text-sm">Contact Us</a>
+        </div>
+
+        <!-- Search Bar Overlay -->
+        <div id="search-overlay" class="hidden bg-brand-deep border-b border-brand-medium/50 px-4 py-4 max-w-7xl mx-auto flex items-center gap-3">
+            <i class="fa-solid fa-magnifying-glass text-brand-cream/60"></i>
+            <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Search pickles, desi ghee, sweets, spices..." class="w-full bg-transparent text-brand-cream placeholder-brand-cream/50 focus:outline-none font-serif text-lg">
+            <button onclick="toggleSearch()" class="text-brand-cream hover:text-brand-gold text-sm uppercase tracking-wider">Close</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-brand-main text-brand-cream overflow-hidden py-20 lg:py-32">
+        <!-- Subtle Pattern Overlay -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] stroke-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Text Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-medium/50 border border-brand-gold/30 text-brand-gold text-xs uppercase tracking-widest font-semibold">
+                    <i class="fa-solid fa-certificate"></i> Authentic Family Recipes
+                </div>
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-tight tracking-wide text-brand-cream">
+                    Wholesome Home Foods,<br>
+                    <span class="italic font-light text-brand-gold">Crafted with Love & Tradition</span>
+                </h1>
+                <p class="text-brand-cream/80 text-base sm:text-lg max-w-2xl font-light leading-relaxed mx-auto lg:mx-0">
+                    Handmade in micro-batches using age-old ancestral techniques, pure cold-pressed oils, and farm-fresh spices. No artificial preservatives, just pure nostalgia in every bite.
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#menu" class="px-8 py-4 bg-brand-gold hover:bg-yellow-500 text-brand-deep font-semibold text-sm uppercase tracking-widest rounded-md transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-center">
+                        Explore Full Menu
+                    </a>
+                    <a href="#story" class="px-8 py-4 border border-brand-cream/40 hover:border-brand-gold text-brand-cream hover:text-brand-gold font-semibold text-sm uppercase tracking-widest rounded-md transition-all text-center">
+                        Discover Our Heritage
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="pt-8 border-t border-brand-medium/40 grid grid-cols-3 gap-4 text-center lg:text-left max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <div class="font-serif text-2xl text-brand-gold">100%</div>
+                        <div class="text-xs text-brand-cream/70">Pure & Natural</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl text-brand-gold">Zero</div>
+                        <div class="text-xs text-brand-cream/70">Preservatives</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl text-brand-gold">3rd Gen</div>
+                        <div class="text-xs text-brand-cream/70">Secret Recipes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Banner Visual -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-brand-medium/40 group">
+                    <img src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=1000&q=80" alt="Artisanal Indian Spices and Sweets" class="w-full h-[450px] object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/5C2D1E/FDFBF7?text=SWASTH+Delicacies'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/80 via-transparent to-transparent"></div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute bottom-6 left-6 right-6 bg-brand-deep/90 backdrop-blur-md p-4 rounded-xl border border-brand-gold/30 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-brand-gold uppercase tracking-wider block">Featured Recipe</span>
+                            <h4 class="font-serif text-lg text-brand-cream font-medium">Bilorie A2 Desi Cow Ghee</h4>
+                        </div>
+                        <span class="bg-brand-gold text-brand-deep text-xs px-3 py-1 font-bold rounded-full">Bestseller</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND VALUES / WHY CHOOSE SWASTH -->
+    <section id="why-us" class="py-16 bg-brand-cream border-b border-brand-medium/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-brand-creamDark/50 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-brand-main/10 text-brand-main flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-brand-main mb-1">Small Batch Crafted</h3>
+                        <p class="text-xs text-brand-textMuted leading-relaxed">Prepared in traditional clay pots and brass vessels to preserve real flavor.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-brand-creamDark/50 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-brand-main/10 text-brand-main flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-brand-main mb-1">100% Chemical Free</h3>
+                        <p class="text-xs text-brand-textMuted leading-relaxed">Zero artificial colors, synthetic flavors, or chemical preservatives used.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-brand-creamDark/50 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-brand-main/10 text-brand-main flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-brand-main mb-1">Ethically Farmed</h3>
+                        <p class="text-xs text-brand-textMuted leading-relaxed">Directly sourcing organic spices & grains from small family farms.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-brand-creamDark/50 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-brand-main/10 text-brand-main flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-box-tissue"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-brand-main mb-1">Eco Glass Packaging</h3>
+                        <p class="text-xs text-brand-textMuted leading-relaxed">Packed in sustainable glass jars to protect purity and the environment.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTISANAL PRODUCTS CATALOGUE -->
+    <section id="menu" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-brand-medium text-xs font-semibold uppercase tracking-widest block mb-2">Pantry Essentials</span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-brand-main font-normal">Our Artisanal Collections</h2>
+            <div class="w-24 h-0.5 bg-brand-medium/30 mx-auto my-4"></div>
+            <p class="text-brand-textMuted text-sm leading-relaxed">Handmade delicacies crafted using time-honored traditional recipes passed down through generations.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-12">
+            <button onclick="filterCategory('all')" class="cat-btn active px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all bg-brand-main text-brand-cream shadow-md">All Delicacies</button>
+            <button onclick="filterCategory('ghee')" class="cat-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all bg-white text-brand-main border border-brand-main/20 hover:border-brand-main">Pure Ghee</button>
+            <button onclick="filterCategory('pickles')" class="cat-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all bg-white text-brand-main border border-brand-main/20 hover:border-brand-main">Pickles & Chutneys</button>
+            <button onclick="filterCategory('sweets')" class="cat-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all bg-white text-brand-main border border-brand-main/20 hover:border-brand-main">Artisanal Sweets</button>
+            <button onclick="filterCategory('spices')" class="cat-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all bg-white text-brand-main border border-brand-main/20 hover:border-brand-main">Hand-Pounded Spices</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Dynamic JavaScript Product Cards rendered here -->
+        </div>
+    </section>
+
+    <!-- BRAND STORY & HERITAGE SECTION -->
+    <section id="story" class="bg-brand-main text-brand-cream py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="space-y-6">
+                    <span class="text-brand-gold text-xs uppercase tracking-widest font-semibold">Our Sacred Heritage</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal leading-tight">
+                        Preserving the Soul of Traditional Indian Home Cooking
+                    </h2>
+                    <p class="text-brand-cream/80 text-sm sm:text-base leading-relaxed font-light">
+                        At <strong class="font-semibold text-brand-cream">SWASTH</strong>, we believe food is a sacred form of love. Born in our family kitchen over four decades ago, every jar and batch is prepared using pure, unadulterated ingredients—sun-dried spices, A2 Gir cow ghee, and cold-pressed mustard oil.
+                    </p>
+                    <p class="text-brand-cream/80 text-sm sm:text-base leading-relaxed font-light">
+                        We reject shortcuts, commercial thickeners, and synthetic preservatives. Our pickle recipes age naturally under the warm sun in ceramic barnis, capturing the true essence of wholesome Indian warmth.
+                    </p>
+                    
+                    <div class="pt-4 flex items-center gap-6">
+                        <div class="border-l-2 border-brand-gold pl-4">
+                            <span class="font-serif italic text-xl block text-brand-gold">"Swasthya (Health) begins in the kitchen."</span>
+                            <span class="text-xs text-brand-cream/60 uppercase tracking-widest mt-1 block">— Founder's Family Oath</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80" alt="Traditional Pickling" class="rounded-2xl h-64 w-full object-cover shadow-lg border border-brand-medium/40" onerror="this.src='https://placehold.co/400x500/733B29/FDFBF7?text=Handmade+Love'">
+                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" alt="Artisanal Sweets" class="rounded-2xl h-64 w-full object-cover shadow-lg border border-brand-medium/40 mt-8" onerror="this.src='https://placehold.co/400x500/733B29/FDFBF7?text=Pure+Ingredients'">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS / CUSTOMER LOVE -->
+    <section id="reviews" class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-medium text-xs font-semibold uppercase tracking-widest block mb-2">Real Stories</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-brand-main font-normal">Loved by Home Chefs & Families</h2>
+                <div class="w-24 h-0.5 bg-brand-medium/30 mx-auto my-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-brand-medium/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-brand-gold text-xs gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-textMuted text-sm leading-relaxed italic mb-6">
+                            "The A2 Cultured Desi Ghee brought back childhood memories of my grandmother's cooking in Jaipur. The aroma fills the entire house the second you open the jar!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-main text-brand-cream font-serif font-bold flex items-center justify-center">R</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-brand-main text-sm">Radhika Sharma</h4>
+                            <span class="text-xs text-brand-textMuted">Verified Buyer • Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-brand-medium/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-brand-gold text-xs gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-textMuted text-sm leading-relaxed italic mb-6">
+                            "Finding authentic heirloom mango pickle without vinegar or chemical preservatives is rare nowadays. SWASTH's Mango Chundoo is simply perfection!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-main text-brand-cream font-serif font-bold flex items-center justify-center">A</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-brand-main text-sm">Anish Mehta</h4>
+                            <span class="text-xs text-brand-textMuted">Verified Buyer • Bengaluru</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-brand-medium/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-brand-gold text-xs gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-brand-textMuted text-sm leading-relaxed italic mb-6">
+                            "Ordered the Besan Gond Laddus for festive gifting. The texture, rich ghee finish, and natural organic jaggery sweetness were universally praised by everyone."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-brand-main text-brand-cream font-serif font-bold flex items-center justify-center">P</div>
+                        <div>
+                            <h4 class="font-serif font-semibold text-brand-main text-sm">Pooja Verma</h4>
+                            <span class="text-xs text-brand-textMuted">Verified Buyer • Delhi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER / PROMO -->
+    <section class="bg-brand-deep text-brand-cream py-16 border-t border-brand-medium/30">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+            <h3 class="font-serif text-3xl sm:text-4xl">Join the SWASTH Family Pantry</h3>
+            <p class="text-brand-cream/70 text-sm max-w-xl mx-auto font-light">
+                Subscribe to receive seasonal batch announcements, secret family recipes, and 10% off your first artisanal food order.
+            </p>
+            <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2">
+                <input type="email" required placeholder="Enter your email address" class="px-5 py-3 rounded-md bg-brand-main border border-brand-medium text-brand-cream placeholder-brand-cream/40 focus:outline-none focus:border-brand-gold text-sm flex-1">
+                <button type="submit" class="px-6 py-3 bg-brand-gold hover:bg-yellow-500 text-brand-deep font-semibold text-xs uppercase tracking-wider rounded-md transition-all shadow-md">
+                    Subscribe
+                </button>
+            </form>
+            <div id="subscribe-msg" class="hidden text-brand-gold text-xs pt-2">Thank you for subscribing to SWASTH!</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-main text-brand-cream border-t border-brand-medium/30 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-brand-medium/30">
+                
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex flex-col items-start">
+                        <span class="font-serif text-3xl tracking-[0.2em] font-normal text-brand-cream">SWASTH</span>
+                        <svg class="w-32 h-4 text-brand-gold mt-1" viewBox="0 0 200 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <path d="M10 12 C 40 12, 50 19, 70 19 C 85 19, 92 10, 100 16 C 108 10, 115 19, 130 19 C 150 19, 160 12, 190 12" />
+                            <path d="M35 15 C 55 15, 65 6, 80 8 C 92 10, 95 18, 100 21 C 105 18, 108 10, 120 8 C 135 6, 145 15, 165 15" />
+                        </svg>
+                    </div>
+                    <p class="text-xs text-brand-cream/70 leading-relaxed font-light">
+                        Wholesome, artisanal home foods prepared with pure love, traditional wisdom, and zero artificial preservatives.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-brand-gold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-brand-cream/80 font-light">
+                        <li><a href="#menu" class="hover:text-brand-gold transition-colors">Pantry Menu</a></li>
+                        <li><a href="#story" class="hover:text-brand-gold transition-colors">Our Heritage</a></li>
+                        <li><a href="#why-us" class="hover:text-brand-gold transition-colors">Quality Assurance</a></li>
+                        <li><a href="#reviews" class="hover:text-brand-gold transition-colors">Customer Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-brand-gold mb-4">Our Specialities</h4>
+                    <ul class="space-y-2 text-xs text-brand-cream/80 font-light">
+                        <li><a href="#menu" onclick="filterCategory('ghee')" class="hover:text-brand-gold transition-colors">Bilorie A2 Desi Ghee</a></li>
+                        <li><a href="#menu" onclick="filterCategory('pickles')" class="hover:text-brand-gold transition-colors">Sun-Dried Mango & Chili Pickles</a></li>
+                        <li><a href="#menu" onclick="filterCategory('sweets')" class="hover:text-brand-gold transition-colors">Organic Jaggery Sweets</a></li>
+                        <li><a href="#menu" onclick="filterCategory('spices')" class="hover:text-brand-gold transition-colors">Stone-Ground Spices</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-3">
+                    <h4 class="font-serif text-lg font-semibold text-brand-gold mb-4">Kitchen Contact</h4>
+                    <p class="text-xs text-brand-cream/80 font-light flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-gold"></i> Heritage Kitchen Estate, Jaipur, Rajasthan
+                    </p>
+                    <p class="text-xs text-brand-cream/80 font-light flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-brand-gold"></i> +91 98765 43210
+                    </p>
+                    <p class="text-xs text-brand-cream/80 font-light flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-brand-gold"></i> care@swasthfoods.com
+                    </p>
+                    <div class="flex gap-4 pt-2 text-brand-cream/80 text-base">
+                        <a href="#" class="hover:text-brand-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-brand-gold transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="hover:text-brand-gold transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 text-center text-xs text-brand-cream/50 font-light flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>© 2026 SWASTH Home Foods Pvt Ltd. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-brand-gold">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-gold">Terms of Service</a>
+                    <a href="#" class="hover:text-brand-gold">FSSAI Certification</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OVER CART SIDEBAR -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity">
+        <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-brand-cream text-brand-text shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+            
+            <!-- Cart Header -->
+            <div class="p-6 bg-brand-main text-brand-cream flex justify-between items-center border-b border-brand-medium">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bag-shopping text-brand-gold text-xl"></i>
+                    <h3 class="font-serif text-2xl font-normal">Your Pantry Cart</h3>
+                </div>
+                <button id="close-cart-btn" class="text-brand-cream/70 hover:text-brand-cream text-2xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Dynamic Items Rendered Here -->
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="p-6 bg-white border-t border-brand-medium/20 space-y-4">
+                <div class="flex justify-between text-sm text-brand-textMuted">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold text-brand-main">₹0</span>
+                </div>
+                <div class="flex justify-between text-xs text-green-700">
+                    <span>Shipping</span>
+                    <span>Calculated at checkout</span>
+                </div>
+                <div class="flex justify-between text-lg font-serif font-bold text-brand-main border-t border-gray-100 pt-2">
+                    <span>Total</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button onclick="handleCheckout()" class="w-full py-4 bg-brand-main hover:bg-brand-deep text-brand-cream font-semibold text-sm uppercase tracking-widest rounded-md shadow-lg transition-all flex items-center justify-center gap-2">
+                    Proceed To Checkout <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+                <p class="text-center text-[10px] text-brand-textMuted">🔒 Secure 256-bit Encrypted Checkout</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NOTIFICATION TOAST CONTAINER -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-brand-main text-brand-cream px-6 py-4 rounded-lg shadow-2xl border border-brand-gold/40 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-brand-gold text-xl"></i>
+        <div>
+            <h5 id="toast-title" class="font-serif font-semibold text-sm">Added to Cart</h5>
+            <p id="toast-msg" class="text-xs text-brand-cream/80">Item successfully updated in your pantry bag.</p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+        // ARTISANAL PRODUCTS DATA CATALOGUE
+        const products = [
+            {
+                id: 1,
+                name: "A2 Bilorie Desi Cow Ghee",
+                category: "ghee",
+                price: 899,
+                weight: "500 ml",
+                rating: 4.9,
+                reviews: 142,
+                image: "https://images.unsplash.com/photo-1631451095765-2c91616fc9e6?auto=format&fit=crop&w=600&q=80",
+                desc: "Traditional hand-churned (Bilona method) pure A2 cow ghee with a granular aromatic texture."
+            },
+            {
+                id: 2,
+                name: "Sun-Dried Heirloom Mango Pickle",
+                category: "pickles",
+                price: 349,
+                weight: "400 g",
+                rating: 4.8,
+                reviews: 98,
+                image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80",
+                desc: "Aged naturally in clay jars with cold-pressed mustard oil and raw spices."
+            },
+            {
+                id: 3,
+                name: "Pure Organic Jaggery Besan Laddoo",
+                category: "sweets",
+                price: 499,
+                weight: "500 g",
+                rating: 5.0,
+                reviews: 215,
+                image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+                desc: "Handmade sweets crafted with coarse gram flour, A2 ghee, and organic palm jaggery."
+            },
+            {
+                id: 4,
+                name: "Stone-Ground Mathania Red Chili",
+                category: "spices",
+                price: 279,
+                weight: "250 g",
+                rating: 4.7,
+                reviews: 64,
+                image: "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80",
+                desc: "Authentic vibrant red chili powder ground on slow stone mills to preserve volatile oils."
+            },
+            {
+                id: 5,
+                name: "Rajasthani Stuffed Red Chili Pickle",
+                category: "pickles",
+                price: 389,
+                weight: "350 g",
+                rating: 4.9,
+                reviews: 87,
+                image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80",
+                desc: "Plump red chilis hand-stuffed with roasted nigella, fennel, and aromatic spices."
+            },
+            {
+                id: 6,
+                name: "Artisanal Dry Fruit Panjiri",
+                category: "sweets",
+                price: 649,
+                weight: "400 g",
+                rating: 4.9,
+                reviews: 110,
+                image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",
+                desc: "Nourishing traditional superfood mixture loaded with fried nuts, lotus seeds, and edible gum."
+            },
+            {
+                id: 7,
+                name: "Hand-Pounded Organic Turmeric",
+                category: "spices",
+                price: 220,
+                weight: "250 g",
+                rating: 4.8,
+                reviews: 53,
+                image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
+                desc: "High-curcumin heirloom turmeric powder harvested from sustainable organic farms."
+            },
+            {
+                id: 8,
+                name: "Grandma's Garlic & Lemon Chutney",
+                category: "pickles",
+                price: 299,
+                weight: "300 g",
+                rating: 4.6,
+                reviews: 41,
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
+                desc: "Tangy and fiery digestive condiment cooked slowly in brass cauldrons."
+            }
+        ];
+
+        // Shopping Cart State
+        let cart = [];
+
+        // DOM Initializer
+        window.onload = function() {
+            renderProducts(products);
+            setupEventListeners();
+        };
+
+        // Render Product Cards Grid
+        function renderProducts(items) {
+            const container = document.getElementById('product-grid');
+            container.innerHTML = '';
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fa-solid fa-utensils text-4xl text-brand-medium/40 mb-3 block"></i>
+                        <p class="font-serif text-xl text-brand-main">No delicacies found matching your search.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "product-card bg-white rounded-2xl overflow-hidden border border-brand-medium/15 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <!-- Product Image Container -->
+                        <div class="relative h-60 overflow-hidden bg-brand-cream">
+                            <img src="${product.image}" alt="${product.name}" class="product-img w-full h-full object-cover transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/5C2D1E/FDFBF7?text=SWASTH+Delicacy'">
+                            <span class="absolute top-3 right-3 bg-brand-main/90 text-brand-cream text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full backdrop-blur-sm">
+                                ${product.weight}
+                            </span>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-1 text-brand-gold text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span class="font-semibold text-brand-main">${product.rating}</span>
+                                    <span class="text-brand-textMuted text-[11px]">(${product.reviews})</span>
+                                </div>
+                                <span class="text-[11px] uppercase tracking-wider text-brand-medium font-semibold">${product.category}</span>
+                            </div>
+
+                            <h3 class="font-serif text-xl font-semibold text-brand-main mb-2 leading-snug">${product.name}</h3>
+                            <p class="text-brand-textMuted text-xs leading-relaxed line-clamp-2 mb-4">${product.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer / Price & CTA -->
+                    <div class="px-6 pb-6 pt-0 flex items-center justify-between border-t border-gray-50 mt-auto">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-brand-textMuted block">Price</span>
+                            <span class="font-serif text-2xl font-bold text-brand-main">₹${product.price}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="px-4 py-2.5 bg-brand-main hover:bg-brand-medium text-brand-cream text-xs uppercase tracking-wider font-semibold rounded-lg transition-all shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-plus text-[10px]"></i> Add To Cart
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Category Filtering
+        function filterCategory(category) {
+            // Update active button state
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-main', 'text-brand-cream', 'shadow-md');
+                btn.classList.add('bg-white', 'text-brand-main', 'border', 'border-brand-main/20');
+            });
+            event.target.classList.add('bg-brand-main', 'text-brand-cream', 'shadow-md');
+            event.target.classList.remove('bg-white', 'text-brand-main', 'border-brand-main/20');
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        // Search Input Filter
+        function filterProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.desc.toLowerCase().includes(query) ||
+                p.category.toLowerCase().includes(query)
+            );
+            renderProducts(filtered);
+        }
+
+        // Toggle Search Bar Overlay
+        function toggleSearch() {
+            const overlay = document.getElementById('search-overlay');
+            overlay.classList.toggle('hidden');
+            if(!overlay.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        // CART MANAGEMENT FUNCTIONS
+        function addToCart(productId) {
+            const item = products.find(p => p.id === productId);
+            const existing = cart.find(c => c.id === productId);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast("Added to Pantry", `${item.name} has been added.`);
+        }
+
+        function updateCartQuantity(productId, delta) {
+            const item = cart.find(c => c.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(c => c.id !== productId);
+                }
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(c => c.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Update Count Badge
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count-badge').innerText = totalCount;
+
+            // Render Cart Drawer Content
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-brand-textMuted py-12">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-4 text-brand-medium/30"></i>
+                        <h4 class="font-serif text-2xl text-brand-main mb-1">Your Cart is Empty</h4>
+                        <p class="text-xs">Explore our authentic home delicacies and treat your family today.</p>
+                    </div>
+                `;
+            } else {
+                cart.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = "flex items-center gap-4 bg-white p-3.5 rounded-xl border border-brand-medium/10 shadow-sm";
+                    row.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg bg-brand-cream" onerror="this.src='https://placehold.co/100x100/5C2D1E/FDFBF7?text=SWASTH'">
+                        <div class="flex-1">
+                            <h4 class="font-serif font-semibold text-brand-main text-sm leading-tight">${item.name}</h4>
+                            <span class="text-[11px] text-brand-textMuted block mb-2">₹${item.price} • ${item.weight}</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateCartQuantity(${item.id}, -1)" class="w-6 h-6 rounded bg-brand-cream text-brand-main flex items-center justify-center text-xs font-bold hover:bg-brand-medium hover:text-white transition-colors">-</button>
+                                <span class="text-xs font-semibold px-2">${item.quantity}</span>
+                                <button onclick="updateCartQuantity(${item.id}, 1)" class="w-6 h-6 rounded bg-brand-cream text-brand-main flex items-center justify-center text-xs font-bold hover:bg-brand-medium hover:text-white transition-colors">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-serif font-bold text-brand-main text-base block">₹${item.price * item.quantity}</span>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-800 hover:text-red-600 text-xs mt-2">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+            }
+
+            // Calculations
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cart-subtotal').innerText = `₹${subtotal}`;
+            document.getElementById('cart-total').innerText = `₹${subtotal}`;
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Cart Drawer Controls
+            const cartOverlay = document.getElementById('cart-drawer-overlay');
+            const cartDrawer = document.getElementById('cart-drawer');
+
+            document.getElementById('open-cart-btn').addEventListener('click', () => {
+                cartOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    cartDrawer.classList.remove('translate-x-full');
+                }, 10);
+            });
+
+            const closeCart = () => {
+                cartDrawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    cartOverlay.classList.add('hidden');
+                }, 300);
+            };
+
+            document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', (e) => {
+                if (e.target === cartOverlay) closeCart();
+            });
+
+            // Mobile Menu Toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+        }
+
+        // Toast Notification Trigger
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Checkout Button Handler
+        function handleCheckout() {
+            if (cart.length === 0) {
+                showToast("Cart Empty", "Please add delicacies to your cart before checking out.");
+                return;
+            }
+            showToast("Order Initialized", "Redirecting to secure payment portal...");
+        }
+
+        // Newsletter Form Handler
+        function handleSubscribe(e) {
+            e.preventDefault();
+            document.getElementById('subscribe-msg').classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                document.getElementById('subscribe-msg').classList.add('hidden');
+            }, 4000);
+        }
+    </script>
 </body>
 </html>
